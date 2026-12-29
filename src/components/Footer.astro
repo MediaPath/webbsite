@@ -1,76 +1,94 @@
 ---
-const year = new Date().getFullYear()
+import { CURRENT_YEAR, entity } from '~/data/site'
+import Logo from './Logo.astro'
 
-const footerLinks = [
-  { text: 'About', url: '/about/' },
-  { text: 'Services', url: '/services/' },
-  { text: 'Contact', url: '/contact/' },
+const columns = [
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: '/about/' },
+      { label: 'Services', href: '/services/' },
+      { label: 'Contact', href: '/contact/' },
+    ],
+  },
+  {
+    title: 'Insights',
+    links: [
+      { label: 'Blog', href: '/blog/' },
+      { label: 'Articles', href: '/articles/' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '/privacy/' },
+      { label: 'Terms of Service', href: '/terms/' },
+      { label: 'Affiliate Disclosure', href: '/affiliate-disclosure/' },
+    ],
+  },
 ]
-
-const legalLinks = [
-  { text: 'Privacy Policy', url: '/privacy/' },
-  { text: 'Terms of Service', url: '/terms/' },
-  { text: 'Affiliate Disclosure', url: '/affiliate-disclosure/' },
-]
-
 ---
 
-<footer class="border-t border-slate-200 bg-white">
-  <div class="mx-auto max-w-7xl px-4 py-10">
-    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-      <div class="flex items-center gap-3">
-        <img
-          src="/images/mediapath-logo.webp"
-          alt="MediaPath EU footer logo"
-          width="50"
-          height="40"
-          class="h-10 w-auto rounded-md border border-slate-200 object-cover"
-          loading="lazy"
-          decoding="async"
-        />
-        <div>
-          <p class="text-sm font-semibold text-slate-900">MediaPath EU</p>
-          <p class="text-sm text-slate-600">Digital marketing expert for the iGaming industry.</p>
-        </div>
+<footer class="on-dark bg-ink text-white">
+  <div class="shell pt-16 pb-10">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_2fr] lg:gap-20">
+      <div>
+        <a href="/" aria-label="MediaPath home" class="inline-block"><Logo dark /></a>
+        <p class="mt-5 max-w-sm text-frost">
+          Affiliate marketing, media buying and user acquisition for licensed iGaming operators. Registered in Estonia,
+          working across global markets.
+        </p>
       </div>
 
-      <nav aria-label="Footer" class="flex flex-wrap gap-4">
+      <nav aria-label="Footer" class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
         {
-          footerLinks.map((link) => (
-            <a href={link.url} class="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
-              {link.text}
-            </a>
+          columns.map(({ title, links }) => (
+            <div>
+              <p class="font-semibold">{title}</p>
+              <ul class="mt-3">
+                {links.map(({ label, href }) => (
+                  <li>
+                    <a
+                      href={href}
+                      class="inline-block py-1.5 text-frost underline-offset-4 transition-colors hover:text-white hover:underline"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
       </nav>
     </div>
 
-    <div class="mt-8 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-2">
-      <div>
-        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Legal</h2>
-        <ul class="mt-3 flex flex-col gap-2">
-          {
-            legalLinks.map((link) => (
-              <li>
-                <a href={link.url} class="text-sm text-slate-600 transition-colors hover:text-slate-900">
-                  {link.text}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="text-xs font-bold uppercase tracking-wide text-slate-500">Contact</h2>
-        <p class="mt-3">
-          <a href="/contact/" class="text-sm font-medium text-cyan-700 transition-colors hover:text-cyan-900">
-            Send a message via contact form
-          </a>
-        </p>
-      </div>
+    <div class="mt-14 flex gap-5 border-t border-petrol-line pt-8 text-[0.9375rem] text-frost">
+      <span
+        class="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-frost text-sm font-bold text-white"
+        aria-hidden="true">18+</span
+      >
+      <p class="max-w-3xl">
+        MediaPath is a B2B marketing agency for licensed operators and does not run gambling products. Gambling is for
+        adults only. If it stops being fun, <a
+          href="https://www.begambleaware.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white underline underline-offset-4"
+          aria-label="BeGambleAware (opens in new tab)">BeGambleAware</a
+        > and <a
+          href="https://www.gamcare.org.uk/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-white underline underline-offset-4"
+          aria-label="GamCare (opens in new tab)">GamCare</a
+        > offer free support.
+      </p>
     </div>
 
-    <p class="mt-8 border-t border-slate-200 pt-6 text-sm text-slate-500">© {year} MediaPath OÜ. All rights reserved.</p>
+    <div class="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[0.9375rem] text-frost">
+      <p>&copy; {CURRENT_YEAR} {entity.legalName}. All rights reserved.</p>
+      <p>Registry code {entity.registryCode}, {entity.country}</p>
+    </div>
   </div>
 </footer>

@@ -1,112 +1,154 @@
 ---
-export const prerender = true
-
-import Layout, { type SEOProps } from '~/layouts/Layout.astro'
+import Layout from '~/layouts/Layout.astro'
 import { createWebPageSchema } from '~/utils/schema'
 
-const siteUrl = Astro.site?.toString() ?? 'https://mediapath.eu/'
-const sent = Astro.url.searchParams.get('sent') === '1'
+const focusAreas = [
+  'Affiliate Marketing',
+  'Digital Media Buying',
+  'Acquisition Tools',
+  'SaaS / B2B Support',
+  'General Inquiry',
+]
 
-const seo: SEOProps = {
-  title: 'Contact iGaming Marketing Agency Team | MediaPath EU',
-  description:
-    'Contact MediaPath EU for iGaming affiliate marketing and media buying support. Send a message via our contact form and the growth team will reply soon.',
-  keywords: 'contact mediapath, igaming marketing agency contact, mediapath contact form, affiliate marketing enquiry',
-  canonical: `${siteUrl}contact/`,
-  image: `${siteUrl}images/mediapath-og.webp`,
-  ldJSON: createWebPageSchema({
-    name: 'Contact MediaPath EU',
-    url: `${siteUrl}contact/`,
-    description:
-      'Contact MediaPath EU for iGaming affiliate marketing and media buying support. Send a message via our contact form and the growth team will reply soon.',
-    image: `${siteUrl}images/mediapath-og.webp`,
-  }),
-}
+const brief = [
+  { title: 'Market and licence', text: 'Where you want to grow and the licence you hold there.' },
+  { title: 'Current channels', text: 'What you run today across affiliates and paid media.' },
+  { title: 'Qualified player', text: 'How you define one, and the cost you are aiming for.' },
+  { title: 'Timing and budget', text: 'When you want to start and the range you have in mind.' },
+]
+
+const title = 'Contact MediaPath EU: Plan Your iGaming Campaign'
+const description =
+  'Send MediaPath a confidential brief about your iGaming acquisition goals. Share your market, licence and targets to start a 30-day pilot conversation with us.'
 ---
 
-<Layout seo={seo}>
-  <section class="mx-auto max-w-3xl px-4 py-16">
-    <h1 class="text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Contact MediaPath EU</h1>
-    <p class="mt-5 text-lg text-slate-700">
-      Reach our iGaming growth team for affiliate partnerships, media buying, and user acquisition support.
-    </p>
+<Layout
+  seo={{
+    title,
+    description,
+    path: '/contact/',
+    jsonLd: [createWebPageSchema({ name: 'Contact MediaPath EU', description, path: '/contact/', type: 'ContactPage' })],
+  }}
+>
+  <section class="bg-mist">
+    <div class="shell pt-14 pb-32 md:pt-20 md:pb-40">
+      <h1 class="display">Tell us about your campaign</h1>
+      <p class="lead mt-6 max-w-2xl text-slate">
+        A few lines about your market and goals are enough to start. The more context you share, the more useful our
+        first reply will be.
+      </p>
+    </div>
+  </section>
 
-    {
-      sent && (
-        <p class="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">
-          Thank you — your message has been sent. We will respond as soon as possible.
-        </p>
-      )
-    }
-
-    <form
-      class="mt-10 rounded-3xl border border-slate-200 bg-white p-8"
-      action="https://formsubmit.co/team.mediapath@gmail.com"
-      method="POST"
-      aria-label="Contact MediaPath EU"
-    >
-      <h2 class="text-xl font-bold text-slate-900">Send a message</h2>
-      <p class="mt-2 text-sm text-slate-600">Fill in the details below and we will get back to you.</p>
-
-      <input type="hidden" name="_subject" value="MediaPath EU website contact form" />
-      <input type="hidden" name="_next" value={`${siteUrl}contact/?sent=1`} />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-      <div class="mt-6 grid gap-5">
-        <div>
-          <label for="contact-name" class="block text-sm font-semibold text-slate-700">Name</label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            autocomplete="name"
-            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="contact-email" class="block text-sm font-semibold text-slate-700">Email</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            autocomplete="email"
-            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="contact-company" class="block text-sm font-semibold text-slate-700">Company (optional)</label>
-          <input
-            id="contact-company"
-            name="company"
-            type="text"
-            autocomplete="organization"
-            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="contact-message" class="block text-sm font-semibold text-slate-700">Message</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows="5"
-            required
-            class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
-          ></textarea>
+  <div class="shell -mt-20 grid gap-14 pb-20 md:-mt-24 md:pb-28 lg:grid-cols-[1.45fr_1fr] lg:gap-20">
+    <div>
+      <div role="status" aria-live="polite">
+        <div
+          id="sent-banner"
+          class="mb-5 rounded-lg bg-teal p-6 text-white"
+          hidden
+        >
+          <p class="subtitle">Thank you, your message has been sent.</p>
+          <p class="mt-1">We will reply to the email address you gave us.</p>
         </div>
       </div>
 
-      <button
-        type="submit"
-        class="mt-6 inline-flex rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-950 focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-none"
+      <form
+        id="contact-form"
+        action="https://formsubmit.co/team.mediapath@gmail.com"
+        method="POST"
+        class="rounded-lg border border-mist-line bg-white p-5 sm:p-8"
       >
-        Send message
-      </button>
-    </form>
-  </section>
+        <input type="hidden" name="_subject" value="MediaPath EU website contact form" />
+        <input type="hidden" name="_next" value="https://mediapath.eu/contact/?sent=1" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="hidden" aria-hidden="true">
+          <label for="website-check">Leave this field empty</label>
+          <input id="website-check" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </div>
+
+        <div class="grid gap-x-6 gap-y-6 sm:grid-cols-2">
+          <div>
+            <label for="name" class="mb-1.5 block font-semibold">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required class="field" />
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block font-semibold">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required class="field" />
+          </div>
+          <div>
+            <label for="company" class="mb-1.5 block font-semibold"
+              >Company <span class="font-normal text-slate">(optional)</span></label
+            >
+            <input id="company" name="company" type="text" autocomplete="organization" class="field" />
+          </div>
+          <div>
+            <label for="focus" class="mb-1.5 block font-semibold"
+              >Focus area <span class="font-normal text-slate">(optional)</span></label
+            >
+            <select id="focus" name="focus_area" class="field">
+              <option value="">Select one</option>
+              {focusAreas.map((area) => <option value={area}>{area}</option>)}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="message" class="mb-1.5 block font-semibold">Message</label>
+            <textarea id="message" name="message" rows="7" required class="field resize-y"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
+          <button type="submit" class="btn btn-primary shrink-0 cursor-pointer">Send message</button>
+          <p class="text-[0.9375rem] text-slate">
+            We use these details to answer your enquiry. See our <a href="/privacy/" class="link">Privacy Policy</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <aside class="space-y-12 lg:pt-32" aria-label="Before you write">
+      <section>
+        <h2 class="subtitle">What to include in a brief</h2>
+        <dl class="mt-5 space-y-4">
+          {
+            brief.map((item) => (
+              <div>
+                <dt class="font-semibold">{item.title}</dt>
+                <dd class="text-slate">{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+      <section>
+        <h2 class="subtitle">How engagements begin</h2>
+        <p class="mt-3 text-slate">
+          Usually with a conversation about a 30-day pilot: one priority market, one CAC model, and a small set of
+          coordinated tests.
+        </p>
+        <p class="mt-3">
+          <a href="/articles/30-day-pilot-framework-igaming-acquisition/" class="link">See how a pilot is structured</a>
+        </p>
+      </section>
+      <section>
+        <h2 class="subtitle">Confidential by default</h2>
+        <p class="mt-3 text-slate">
+          Inquiries are handled confidentially through this form. Please leave out player data and account credentials.
+        </p>
+      </section>
+    </aside>
+  </div>
 </Layout>
+
+<script is:inline>
+  ;(() => {
+    // Return to whichever host served the form, so demo submissions stay on the demo.
+    const next = document.querySelector('#contact-form input[name="_next"]')
+    if (next) next.value = `${window.location.origin}/contact/?sent=1`
+
+    if (new URLSearchParams(window.location.search).get('sent') === '1') {
+      const banner = document.getElementById('sent-banner')
+      if (banner) banner.hidden = false
+    }
+  })()
+</script>

@@ -1,9 +1,10 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mediapath-eu-site",
-  "main": "dist/_worker.js/index.js",
-  "compatibility_date": "2025-06-17",
-  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-06-23",
   "workers_dev": false,
+  "preview_urls": true,
   "routes": [
     { "pattern": "mediapath.eu/*", "zone_name": "mediapath.eu" },
     { "pattern": "www.mediapath.eu/*", "zone_name": "mediapath.eu" }
@@ -13,6 +14,9 @@
   },
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }

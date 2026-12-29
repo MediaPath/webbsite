@@ -1,0 +1,137 @@
+---
+const label =
+  'Diagram: an affiliate line and a paid media line join at a single CAC model, then pass three quality gates for first deposit conversion, fraud and duplicates, and geo and source value. Traffic that fails a gate is cut. Traffic that passes becomes qualified players, and a weekly keep, fix, cut review sends budget back to the start.'
+
+const gates = [
+  { x: 730, y: 318, lines: ['First deposit', 'conversion'] },
+  { x: 868, y: 392, lines: ['Fraud and', 'duplicates'] },
+  { x: 1006, y: 466, lines: ['Geo and', 'source value'] },
+]
+---
+
+<div class="hidden lg:block">
+  <svg viewBox="0 0 1440 384" class="dg mx-auto max-w-[90rem] overflow-visible" role="img" aria-label={label}>
+    <!-- weekly review returning to the CAC model -->
+    <path class="ink" stroke-width="4" d="M1196 176v138a22 22 0 0 1-22 22H612a22 22 0 0 1-22-22V214"></path>
+    <path d="m580 226 10-14 10 14" class="ink" stroke-width="4"></path>
+
+    <!-- sidings -->
+    {
+      gates.map(({ x }) => (
+        <g>
+          <path class="siding" stroke-width="7" d={`M${x + 18} 181h6l58 58h22`} />
+          <path class="ink" stroke-width="7" d={`M${x + 104} 226v26`} />
+          <text x={x + 104} y="277" text-anchor="middle">
+            Cut
+          </text>
+        </g>
+      ))
+    }
+
+    <path class="aff" stroke-width="11" d="M-1600 75H424l96 96h560"></path>
+    <path class="med" stroke-width="11" d="M-1600 278H424l96-96h560"></path>
+    <path class="ink" stroke-width="22" d="M1080 176.5H3000"></path>
+
+    <path class="run" stroke-width="5" pathLength="100" d="M-60 75H424l96 96h560"></path>
+    <path class="run" stroke-width="5" pathLength="100" style="animation-delay:-3.5s" d="M-60 278H424l96-96h560"></path>
+    <path class="run" stroke-width="5" pathLength="100" style="animation-delay:-6.5s" d="M-60 75H424l96 96h560"></path>
+
+    <!-- line names -->
+    <g style="fill:#fff" class="[&_text]:fill-white">
+      <rect x="100" y="57" width="98" height="36" rx="5" fill="#0a6f68"></rect>
+      <text x="149" y="81" text-anchor="middle" style="font-weight:680">Affiliate</text>
+      <rect x="100" y="260" width="116" height="36" rx="5" fill="#c93a1c"></rect>
+      <text x="158" y="284" text-anchor="middle" style="font-weight:680">Paid media</text>
+    </g>
+
+    <!-- stations -->
+    <g stroke-width="5">
+      <circle class="stop" cx="278" cy="75" r="9"></circle>
+      <circle class="stop" cx="388" cy="75" r="9"></circle>
+      <circle class="stop" cx="278" cy="278" r="9"></circle>
+      <circle class="stop" cx="388" cy="278" r="9"></circle>
+    </g>
+    <g text-anchor="middle">
+      <text x="278" y="48">Publishers</text>
+      <text x="388" y="48">Deal terms</text>
+      <text x="278" y="316">Placements</text>
+      <text x="388" y="316">Creative</text>
+    </g>
+
+    <rect class="stop" stroke-width="6" x="575" y="148" width="30" height="57" rx="15"></rect>
+    <text x="590" y="126" text-anchor="middle" style="font-weight:680">Single CAC model</text>
+
+    {
+      gates.map(({ x, lines }) => (
+        <g>
+          <rect x={x - 5} y="146" width="10" height="61" fill="#0b2529" />
+          <text x={x} y="104" text-anchor="middle">
+            {lines[0]}
+          </text>
+          <text x={x} y="126" text-anchor="middle">
+            {lines[1]}
+          </text>
+        </g>
+      ))
+    }
+
+    <circle class="stop" stroke-width="9" cx="1196" cy="176.5" r="23"></circle>
+    <text x="1196" y="126" text-anchor="middle" style="font-weight:680">Qualified players</text>
+    <text x="1340" y="153" text-anchor="end">Scale</text>
+    <text x="884" y="366" text-anchor="middle">Weekly keep, fix, cut review moves budget to what works</text>
+  </svg>
+</div>
+
+<div class="shell lg:hidden">
+  <svg viewBox="0 0 335 690" class="dg max-w-[26rem] overflow-visible" role="img" aria-label={label}>
+    <path class="ink" stroke-width="4" d="M96 604h196a22 22 0 0 0 22-22V264a22 22 0 0 0-22-22H134"></path>
+    <path class="ink" stroke-width="4" d="m146 232-13 10 13 10"></path>
+
+    {
+      gates.map(({ y }) => (
+        <g>
+          <path class="siding" stroke-width="6" d={`M90 ${y + 12}v4L52 ${y + 54}v6`} />
+          <path class="ink" stroke-width="6" d={`M40 ${y + 60}h24`} />
+          <text x="28" y={y + 66} text-anchor="end">
+            Cut
+          </text>
+        </g>
+      ))
+    }
+
+    <path class="aff" stroke-width="11" d="M91 18v522"></path>
+    <path class="med" stroke-width="11" d="M234 18v44L102 194v346"></path>
+    <path class="ink" stroke-width="22" d="M96.5 534v70"></path>
+    <path class="run" stroke-width="5" pathLength="100" d="M91 18v522"></path>
+    <path class="run" stroke-width="5" pathLength="100" style="animation-delay:-4s" d="M234 18v44L102 194v346"></path>
+
+    <g class="[&_text]:fill-white">
+      <rect x="46" y="0" width="90" height="34" rx="5" fill="#0a6f68"></rect>
+      <text x="91" y="23" text-anchor="middle" style="font-weight:680">Affiliate</text>
+      <rect x="179" y="0" width="110" height="34" rx="5" fill="#c93a1c"></rect>
+      <text x="234" y="23" text-anchor="middle" style="font-weight:680">Paid media</text>
+    </g>
+
+    <rect class="stop" stroke-width="6" x="68" y="227" width="57" height="30" rx="15"></rect>
+    <text x="150" y="228" style="font-weight:680">Single CAC model</text>
+
+    {
+      gates.map(({ y, lines }) => (
+        <g>
+          <rect x="66" y={y - 5} width="61" height="10" fill="#0b2529" />
+          <text x="146" y={y - 5}>
+            {lines[0]}
+          </text>
+          <text x="146" y={y + 16}>
+            {lines[1]}
+          </text>
+        </g>
+      ))
+    }
+
+    <circle class="stop" stroke-width="9" cx="96.5" cy="604" r="22"></circle>
+    <text x="134" y="588" style="font-weight:680">Qualified players</text>
+    <text x="74" y="658">Weekly keep, fix, cut review</text>
+    <text x="74" y="680">moves budget to what works</text>
+  </svg>
+</div>

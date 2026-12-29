@@ -1,17 +1,11 @@
 ---
-title: "Lower iGaming CAC with Affiliate-Media Mix"
-description: "Learn how iGaming teams reduce acquisition cost by combining affiliate partnerships and media buying in a testing framework that improves traffic quality."
+title: 'Lower iGaming CAC with Affiliate-Media Mix'
+description: 'Learn how iGaming teams reduce acquisition cost by combining affiliate partnerships and media buying in a testing framework that improves traffic quality.'
 pubDate: 2026-02-18
 updated_at: 2026-02-18
-slug: "lower-igaming-cac-affiliate-media-mix"
-author: "MediaPath EU"
-keywords: "igaming cac, affiliate marketing, media buying, user acquisition, traffic quality, conversion optimization"
-tag: "iGaming Growth Strategy"
-head_image: "/images/mediapath-hero.webp"
-head_image_alt: "MediaPath team planning iGaming acquisition campaigns"
-published: true
-locale: "en"
-category: "blog"
+author: 'MediaPath EU'
+topic: 'Acquisition cost'
+cover: 'merge'
 ---
 
 Customer acquisition cost in iGaming usually rises when channels are managed in isolation. Affiliate managers optimize for deal volume, while paid media teams optimize for click efficiency. The result is duplicated testing, inconsistent traffic quality, and delayed learning loops.

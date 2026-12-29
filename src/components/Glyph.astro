@@ -1,0 +1,44 @@
+---
+interface Props {
+  name: 'sector' | 'channels' | 'quality' | 'markets'
+}
+
+const { name } = Astro.props
+---
+
+<svg viewBox="0 0 96 48" class="h-12 w-24" aria-hidden="true" fill="none" stroke-width="6">
+  {
+    name === 'sector' && (
+      <>
+        <path d="M0 24h96" stroke="#fff" />
+        <circle cx="48" cy="24" r="14" fill="#0f3338" stroke="#ff7657" />
+        <circle cx="48" cy="24" r="4" fill="#fff" />
+      </>
+    )
+  }
+  {
+    name === 'channels' && (
+      <>
+        <path d="M0 8h34l13 13h49" stroke="#4fc3b5" />
+        <path d="M0 40h34l13-13h49" stroke="#ff7657" />
+      </>
+    )
+  }
+  {
+    name === 'quality' && (
+      <>
+        <path d="M0 18h96" stroke="#4fc3b5" />
+        <path d="M44 18l20 22h14" stroke="#c4d5d2" />
+        <path d="M80 32v16M38 4v28" stroke="#fff" />
+      </>
+    )
+  }
+  {
+    name === 'markets' && (
+      <>
+        <path d="M0 24h28l17-17h51M28 24h68M28 24l17 17h51" stroke="#4fc3b5" />
+        <circle cx="28" cy="24" r="8" fill="#0f3338" stroke="#fff" />
+      </>
+    )
+  }
+</svg>

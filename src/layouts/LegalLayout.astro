@@ -1,0 +1,32 @@
+---
+import '@fontsource-variable/literata/wght.css'
+import { formatDate } from '~/utils/content'
+import { createWebPageSchema } from '~/utils/schema'
+import Layout from './Layout.astro'
+
+interface Props {
+  name: string
+  title: string
+  description: string
+  path: string
+  lastUpdated: string
+}
+
+const { name, title, description, path, lastUpdated } = Astro.props
+---
+
+<Layout seo={{ title, description, path, jsonLd: [createWebPageSchema({ name, description, path })] }}>
+  <article>
+    <header class="bg-mist">
+      <div class="shell py-12 md:py-16">
+        <h1 class="display">{name}</h1>
+        <p class="mt-4 text-slate">
+          Last updated: <time datetime={lastUpdated}>{formatDate(new Date(lastUpdated))}</time>
+        </p>
+      </div>
+    </header>
+    <div class="shell py-12 md:py-16">
+      <div class="reading prose max-w-[44rem]"><slot /></div>
+    </div>
+  </article>
+</Layout>

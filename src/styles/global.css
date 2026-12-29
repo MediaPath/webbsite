@@ -1,67 +1,306 @@
 @import 'tailwindcss';
-@plugin "@tailwindcss/typography";
+@import '@fontsource-variable/archivo/wdth.css';
+@plugin '@tailwindcss/typography';
 
-:root {
-  --mediapath-ink: #020617;
-  --mediapath-surface: #f8fafc;
-  --mediapath-cyan: #67e8f9;
+@theme {
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-reading: 'Literata Variable', Georgia, serif;
+
+  /* Petrol ink, mineral grounds, and two line colours: teal is always
+     affiliate, vermilion is always paid media (and the primary action). */
+  --color-ink: #0b2529;
+  --color-petrol: #0f3338;
+  --color-petrol-line: #35595e;
+  --color-slate: #435659;
+  --color-mist: #e7edeb;
+  --color-mist-line: #bccac6;
+  --color-frost: #c4d5d2;
+  --color-teal: #0a6f68;
+  --color-teal-bright: #4fc3b5;
+  --color-signal: #c93a1c;
+  --color-signal-deep: #a52c12;
+  --color-signal-bright: #ff7657;
 }
 
-@keyframes fadeInUp {
-  from {
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: var(--color-teal);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 81.5rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  .display {
+    font-size: clamp(2.125rem, 1.35rem + 3.1vw, 4rem);
+    font-stretch: 112%;
+    font-weight: 640;
+    letter-spacing: -0.028em;
+    line-height: 1.04;
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+    font-stretch: 110%;
+    font-weight: 620;
+    letter-spacing: -0.022em;
+    line-height: 1.12;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    font-stretch: 106%;
+    font-weight: 640;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: 640;
+    line-height: 1.25;
+    text-align: center;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .btn-primary {
+    background: var(--color-signal);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-signal-deep);
+  }
+
+  .btn-outline {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-white {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .btn-white:hover {
+    background: var(--color-mist);
+  }
+
+  .btn-ghost {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .btn-ghost:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .link {
+    color: var(--color-teal);
+    font-weight: 620;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: color 150ms;
+  }
+
+  .link:hover {
+    color: var(--color-ink);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #6f8482;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+  }
+
+  .field:hover {
+    border-color: var(--color-ink);
+  }
+
+  .field:focus-visible {
+    border-color: var(--color-teal);
+    outline-offset: 0;
+    border-radius: 6px;
+  }
+
+  /* Diagram vocabulary shared by every schematic on the site. */
+  .dg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .dg text {
+    fill: currentColor;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-stretch: 96%;
+    font-weight: 560;
+  }
+
+  .dg path,
+  .dg line {
+    fill: none;
+    stroke-linejoin: round;
+  }
+
+  .dg .aff {
+    stroke: var(--color-teal);
+  }
+
+  .dg .med {
+    stroke: var(--color-signal);
+  }
+
+  .dg .ink {
+    stroke: var(--color-ink);
+  }
+
+  .dg .siding {
+    stroke: #6f8482;
+  }
+
+  .dg .stop {
+    fill: #fff;
+    stroke: var(--color-ink);
+  }
+
+  .dg .run {
+    stroke: #fff;
+    stroke-dasharray: 1.6 98.4;
+    stroke-dashoffset: 1.6;
+    stroke-linecap: round;
     opacity: 0;
-    transform: translateY(30px);
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dg .run {
+      animation: run 9s linear infinite;
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes run {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    stroke-dashoffset: -98.4;
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* Unlayered on purpose: these override the typography plugin utilities. */
+.reading {
+  --tw-prose-body: #22393c;
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-teal);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-teal);
+  --tw-prose-bullets: var(--color-teal);
+  font-family: var(--font-reading);
+  font-size: 1.125rem;
+  line-height: 1.72;
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out;
+.reading :is(h2, h3) {
+  font-family: var(--font-sans);
+  font-stretch: 108%;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out;
+.reading a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background:
-    radial-gradient(circle at 100% 0%, rgba(103, 232, 249, 0.12), transparent 35%),
-    radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.08), transparent 30%),
-    var(--mediapath-surface);
-  color: var(--mediapath-ink);
-  font-family: "Avenir Next", "Montserrat", "Segoe UI", sans-serif;
-  line-height: 1.6;
+.reading a:hover {
+  color: var(--color-ink);
 }

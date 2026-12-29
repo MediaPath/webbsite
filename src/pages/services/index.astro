@@ -1,86 +1,189 @@
 ---
-export const prerender = true
+import CtaBand from '~/components/CtaBand.astro'
+import ServiceDiagram, { type ServiceId } from '~/components/diagrams/ServiceDiagram.astro'
+import Layout from '~/layouts/Layout.astro'
+import { createServiceSchema, createWebPageSchema } from '~/utils/schema'
 
-import Layout, { type SEOProps } from '~/layouts/Layout.astro'
-import { createWebPageSchema } from '~/utils/schema'
-
-const services = [
+const services: { id: ServiceId; title: string; text: string; scope: { title: string; text: string }[] }[] = [
   {
+    id: 'affiliate-marketing',
     title: 'Affiliate Marketing',
-    description:
-      'We connect your brand with high-performing partners and publishers so you receive qualified traffic that turns into high-value players.',
-    image: '/images/mediapath-icon-results.webp',
-    alt: 'Affiliate marketing growth icon',
+    text: 'We connect your brand with partners and publishers so you receive qualified traffic that turns into high-value players.',
+    scope: [
+      { title: 'Partner recruitment', text: 'Finding and vetting publishers that fit your market, licence, and brand.' },
+      { title: 'Deal structuring', text: 'CPA, RevShare, and hybrid terms matched to the value each source brings.' },
+      { title: 'Pre-sell optimization', text: 'Improving the pages and angles that sit between the publisher and your offer.' },
+      { title: 'Traffic quality gates', text: 'Conversion, fraud, and duplicate checks before any partner is scaled.' },
+    ],
   },
   {
-    title: 'Media Buying',
-    description:
-      'Our team secures premium placements, manages budget allocation, and continuously optimizes targeting to maximize conversion efficiency.',
-    image: '/images/mediapath-hero.webp',
-    alt: 'Digital media buying strategy image',
+    id: 'media-buying',
+    title: 'Digital Media Buying',
+    text: 'We secure premium placements, manage budget allocation, and continuously optimize targeting to maximize conversion efficiency.',
+    scope: [
+      { title: 'Premium placements', text: 'Inventory chosen for audience fit and for what your licence allows in each market.' },
+      { title: 'Budget allocation', text: 'Spend moves toward placements that hold their CAC, and away from those that do not.' },
+      { title: 'Audience optimization', text: 'Targeting refined from qualified player data instead of click volume.' },
+      { title: 'Creative testing', text: 'Angles tested in sequence, with winners shared with the affiliate side.' },
+    ],
   },
   {
+    id: 'acquisition-tools',
     title: 'Acquisition Tools',
-    description:
-      'We implement practical tracking and optimization tooling that gives your team real-time visibility and stronger campaign control.',
-    image: '/images/mediapath-icon-traffic.webp',
-    alt: 'User acquisition technology icon',
+    text: 'We implement practical tracking and optimization tooling that gives your team real-time visibility and stronger campaign control.',
+    scope: [
+      { title: 'Real-time tracking', text: 'Campaign and partner activity visible as it happens, not at month end.' },
+      { title: 'Unified CAC reporting', text: 'One definition of acquisition cost across affiliate and paid media.' },
+      { title: 'Attribution reporting', text: 'A clear view of which source, publisher, or placement brought each player.' },
+      { title: 'Funnel diagnostics', text: 'Finding the step between click and first deposit where players drop out.' },
+    ],
   },
   {
+    id: 'b2b-support',
     title: 'SaaS and B2B Marketing Support',
-    description: 'We also support B2B and SaaS offers connected to iGaming, applying the same performance-led growth discipline.',
-    image: '/images/mediapath-solutions.webp',
-    alt: 'B2B marketing support image',
+    text: 'We also support B2B and SaaS offers connected to iGaming, applying the same performance-led growth discipline.',
+    scope: [
+      { title: 'Demand generation', text: 'Campaigns that reach operators, affiliates, and suppliers with a clear offer.' },
+      { title: 'Acquisition support', text: 'Channel planning and execution for products sold to the iGaming industry.' },
+      { title: 'Performance measurement', text: 'Cost per qualified opportunity tracked with the same care as player CAC.' },
+    ],
   },
 ]
 
-const seo: SEOProps = {
-  title: 'iGaming Marketing Services in Europe | MediaPath EU',
-  description:
-    'Discover MediaPath EU services: affiliate marketing, media buying, user acquisition tooling, and B2B growth support for iGaming-focused businesses.',
-  keywords: 'igaming services, affiliate marketing agency, media buying europe, user acquisition tools',
-  canonical: `${Astro.site}services/`,
-  image: `${Astro.site}images/mediapath-og.webp`,
-  ldJSON: createWebPageSchema({
-    name: 'MediaPath EU Services',
-    url: `${Astro.site}services/`,
-    description:
-      'Affiliate marketing, media buying, user acquisition tooling, and B2B growth support for iGaming-focused businesses.',
-    image: `${Astro.site}images/mediapath-og.webp`,
-  }),
-}
+const pilot = [
+  { title: 'Choose one priority market', text: 'One market keeps licensing, creative, and results easy to compare.' },
+  { title: 'Align both channels on one CAC model', text: 'Affiliate and paid media agree on what counts as a qualified player.' },
+  { title: 'Launch 3 to 5 coordinated tests', text: 'Each test covers one hypothesis: market, offer, creative, or placement.' },
+  { title: 'Review weekly and rebalance budget', text: 'Keep what holds, fix what shows potential, cut what fails the gates.' },
+]
+
+const title = 'iGaming Marketing Services for Operators | MediaPath EU'
+const description =
+  'Affiliate marketing, digital media buying, acquisition tools and B2B support for licensed iGaming operators. See the scope and how our 30-day pilot works.'
 ---
 
-<Layout seo={seo}>
-  <section class="mx-auto max-w-6xl px-4 py-16" id="services">
-    <div class="rounded-3xl bg-slate-900 p-8 text-white md:p-10">
-      <h1 class="text-4xl font-black tracking-tight md:text-5xl">Services for iGaming Growth</h1>
-      <p class="mt-4 max-w-3xl text-lg text-slate-200">
-        At MediaPath, we deliver a full suite of services designed to grow your online presence and acquire new users with a strict focus on performance.
-      </p>
-      <p class="mt-3 max-w-3xl text-slate-300">
-        Every engagement is tailored around your market, growth stage, and commercial goals to keep execution efficient and results measurable.
-      </p>
-    </div>
-
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      {
-        services.map((service) => (
-          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <img src={service.image} alt={service.alt} width="1200" height="900" class="h-44 w-full object-cover" loading="lazy" decoding="async" />
-            <div class="p-6">
-            <h2 class="text-xl font-bold text-slate-900">{service.title}</h2>
-            <p class="mt-3 text-slate-700">{service.description}</p>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-center">
-      <h2 class="text-2xl font-black text-slate-900 md:text-3xl">Start your affiliate campaign with MediaPath</h2>
-      <p class="mt-3 text-slate-700">Ready to scale traffic and user acquisition? Build your next growth sprint with a team specialized in iGaming.</p>
-      <a href="/contact/" class="mt-6 inline-flex rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-950">Work with us</a>
+<Layout
+  seo={{
+    title,
+    description,
+    path: '/services/',
+    jsonLd: [
+      createWebPageSchema({ name: 'MediaPath EU Services', description, path: '/services/' }),
+      ...services.map(({ id, title: name, text }) =>
+        createServiceSchema({ name, description: text, path: `/services/#${id}` }),
+      ),
+    ],
+  }}
+>
+  <section class="bg-mist">
+    <div class="shell grid gap-x-16 gap-y-8 py-14 md:py-20 lg:grid-cols-[1.65fr_1fr] lg:items-end">
+      <div>
+        <h1 class="display">Services for iGaming growth</h1>
+        <p class="lead mt-6 max-w-2xl text-slate">
+          We deliver a full suite of services designed to grow your presence and acquire new users with a strict focus
+          on performance. Every engagement is tailored to your market, growth stage, and commercial goals.
+        </p>
+      </div>
+      <nav aria-label="Services on this page">
+        <ul class="border-t-2 border-ink">
+          {
+            services.map(({ id, title: name }) => (
+              <li class="border-b border-mist-line">
+                <a href={`#${id}`} class="block py-2.5 font-semibold transition-colors hover:text-teal">
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </section>
+
+  <div class="shell divide-y divide-mist-line">
+    {
+      services.map(({ id, title: name, text, scope }) => (
+        <section id={id} class="grid gap-x-16 gap-y-9 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr] xl:gap-x-24">
+          <div>
+            <h2 class="title">{name}</h2>
+            <p class="lead mt-4 max-w-2xl text-slate">{text}</p>
+          </div>
+          <div class="self-center rounded-lg bg-mist p-3 sm:p-5 md:max-lg:max-w-xl md:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <ServiceDiagram id={id} />
+          </div>
+          <dl class="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2">
+            {scope.map((item) => (
+              <div>
+                <dt class="subtitle">{item.title}</dt>
+                <dd class="mt-2 text-slate">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="on-dark overflow-x-clip bg-petrol py-20 text-white md:py-28">
+    <div class="shell">
+      <h2 class="title">Start with a 30-day pilot</h2>
+      <p class="lead mt-4 max-w-2xl text-frost">
+        If your current setup is fragmented, a short pilot shows what one shared operating model can do before you commit
+        a larger budget.
+      </p>
+      <ol class="track relative mt-14 grid gap-y-10 lg:grid-cols-4 lg:gap-x-10">
+        {
+          pilot.map((step, i) => (
+            <li class="relative pl-16 lg:pt-18 lg:pl-0">
+              <span
+                class="absolute top-0 left-0 z-10 flex size-11 items-center justify-center rounded-full border-[5px] border-white bg-petrol font-bold tabular-nums"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <h3 class="subtitle pt-1.5 lg:pt-0">{step.title}</h3>
+              <p class="mt-2 text-frost">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-14">
+        <a
+          href="/articles/30-day-pilot-framework-igaming-acquisition/"
+          class="font-semibold underline decoration-2 underline-offset-[0.3em] hover:text-frost"
+        >
+          Read the week-by-week pilot guide
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start your affiliate campaign with MediaPath"
+    text="Ready to scale traffic and user acquisition? Plan your next growth sprint with a team specialized in iGaming."
+    primary={{ label: 'Work with us', href: '/contact/' }}
+  />
 </Layout>
+
+<style>
+  .track::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 1rem;
+    left: 1.0625rem;
+    width: 10px;
+    background: linear-gradient(90deg, var(--color-teal-bright) 50%, var(--color-signal-bright) 50%);
+  }
+
+  @media (min-width: 64rem) {
+    .track::before {
+      top: 1.0625rem;
+      bottom: auto;
+      left: 0;
+      width: 100vw;
+      height: 10px;
+      background: linear-gradient(var(--color-teal-bright) 50%, var(--color-signal-bright) 50%);
+    }
+  }
+</style>

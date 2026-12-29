@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { formatDate, readingTime } from '~/utils/content'
+import Title from './Title.astro'
+import Cover from './diagrams/Cover.astro'
+
+interface Props {
+  entries: (CollectionEntry<'blog'> | CollectionEntry<'article'>)[]
+  basePath: string
+}
+
+const { entries, basePath } = Astro.props
+---
+
+<ul class="divide-y divide-mist-line">
+  {
+    entries.map(({ id, data, body }) => (
+      <li>
+        <article class="group relative grid gap-x-14 gap-y-6 py-12 md:py-16 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+          <Cover variant={data.cover} class="h-48 rounded-lg sm:h-72" />
+          <div>
+            <p class="flex flex-wrap gap-x-5 gap-y-1 text-slate">
+              <span>{data.topic}</span>
+              <time datetime={data.pubDate.toISOString().slice(0, 10)}>{formatDate(data.pubDate)}</time>
+              <span>{readingTime(body)}</span>
+            </p>
+            <h2 class="title mt-3">
+              <a
+                href={`${basePath}${id}/`}
+                class="decoration-signal decoration-4 underline-offset-[0.18em] group-hover:underline after:absolute after:inset-0"
+              >
+                <Title text={data.title} />
+              </a>
+            </h2>
+            <p class="lead mt-4 max-w-2xl text-slate">{data.description}</p>
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>

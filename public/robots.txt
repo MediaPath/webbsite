@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mediapatheu.wordpress.com/sitemap-index.xml
+Sitemap: https://mediapath.eu/sitemap-index.xml

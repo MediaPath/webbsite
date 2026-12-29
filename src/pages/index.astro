@@ -1,201 +1,241 @@
 ---
-export const prerender = true
-
-import Layout, { type SEOProps } from '~/layouts/Layout.astro'
-import { createWebSiteSchema } from '~/utils/schema'
+import CtaBand from '~/components/CtaBand.astro'
+import Glyph from '~/components/Glyph.astro'
+import MethodLoop from '~/components/MethodLoop.astro'
+import HeroDiagram from '~/components/diagrams/HeroDiagram.astro'
+import MarketsMap from '~/components/diagrams/MarketsMap.astro'
+import { markets } from '~/data/site'
+import Layout from '~/layouts/Layout.astro'
+import { createFAQPageSchema, createOrganizationSchema, createWebSiteSchema } from '~/utils/schema'
 
 const strengths = [
-  {
-    image: '/images/mediapath-icon-specialized-team.webp',
-    alt: 'Specialized iGaming team icon',
-    text: 'Specialized team with deep knowledge of the iGaming sector.',
-  },
-  {
-    image: '/images/mediapath-icon-results.webp',
-    alt: 'Affiliate marketing and media buying results icon',
-    text: 'Proven success in affiliate marketing and media buying.',
-  },
-  {
-    image: '/images/mediapath-icon-traffic.webp',
-    alt: 'High-quality traffic acquisition icon',
-    text: 'Expertise in acquiring high-quality traffic for your business.',
-  },
-]
+  { glyph: 'sector', text: 'Specialized team with deep knowledge of the iGaming sector.' },
+  { glyph: 'channels', text: 'Proven success in affiliate marketing and media buying.' },
+  { glyph: 'quality', text: 'Expertise in acquiring high-quality traffic for your business.' },
+  { glyph: 'markets', text: 'Global campaigns designed to grow your brand in multiple markets.' },
+] as const
 
 const services = [
   {
     title: 'Affiliate Marketing',
-    description:
-      'We connect iGaming brands with high-performing affiliate partners and publishers to drive qualified traffic and high-value players.',
+    href: '/services/#affiliate-marketing',
+    text: 'We connect your brand with partners and publishers so you receive qualified traffic, not just registrations.',
   },
   {
     title: 'Digital Media Buying',
-    description:
-      'We secure premium ad placements and optimize media spend to bring targeted traffic that converts consistently.',
+    href: '/services/#media-buying',
+    text: 'We secure premium placements, manage budget allocation, and keep refining targeting and creative.',
   },
   {
     title: 'Acquisition Tools',
-    description:
-      'We deploy practical tracking and optimization tools so your team can improve user acquisition and performance in real time.',
+    href: '/services/#acquisition-tools',
+    text: 'We set up tracking and reporting that give your team real-time visibility and stronger campaign control.',
+  },
+  {
+    title: 'SaaS & B2B Marketing Support',
+    href: '/services/#b2b-support',
+    text: 'We bring the same performance discipline to B2B and SaaS offers connected to iGaming.',
   },
 ]
 
-const seo: SEOProps = {
-  title: 'iGaming User Acquisition Agency in Europe | MediaPath EU',
-  description:
-    'MediaPath EU helps iGaming brands grow through affiliate marketing, media buying, and acquisition tools to drive sustainable customer growth in Europe.',
-  keywords: 'igaming acquisition agency, affiliate marketing, media buying, user acquisition europe, mediapath',
-  image: `${Astro.site}images/mediapath-og.webp`,
-  canonical: `${Astro.site}`,
-  ldJSON: createWebSiteSchema({
-    url: Astro.site?.toString(),
-    description:
-      'MediaPath EU helps iGaming brands grow through affiliate marketing, media buying, and acquisition tools to drive sustainable customer growth in Europe.',
-  }),
-}
+const reasons = [
+  { title: 'Innovative and data-driven', text: 'Campaigns refined continuously for better results.' },
+  { title: 'Specialized in iGaming', text: 'Deep understanding of player acquisition and retention dynamics.' },
+  { title: 'Global expertise', text: 'Support for local expansion and cross-market growth goals.' },
+  { title: 'Proven track record', text: 'Stronger traffic quality, improved retention, and better ROI.' },
+]
+
+const faqs = [
+  {
+    question: 'Do you only work with licensed operators?',
+    answer:
+      'Yes. We provide marketing services to licensed iGaming operators and related B2B businesses. Before planning a campaign we ask which licences you hold and which markets they cover, because that defines where we can promote you and how.',
+  },
+  {
+    question: 'Which commercial models do you work with?',
+    answer:
+      'Engagements can use an agency fee, CPA, revenue share, a hybrid of the two, or a margin on media we buy for you. The right model depends on the channel, the market, and how much acquisition risk each side takes. Terms are always set out in a separate written agreement.',
+  },
+  {
+    question: 'How does a first engagement start?',
+    answer:
+      'Most teams should start with a 30-day pilot. We choose one priority market, align affiliate and paid media on one CAC model, launch three to five coordinated tests, then review outcomes weekly and rebalance the budget.',
+  },
+  {
+    question: 'Which markets do you cover?',
+    answer:
+      'Our recent focus areas are North America, Europe, South America, and South Africa. We are not limited to these regions. We scale campaigns wherever your licence and growth targets take you.',
+  },
+  {
+    question: 'How do you judge traffic quality beyond cost per registration?',
+    answer:
+      'We look at first deposit conversion, cost per qualified player, fraud and duplicate account checks, early retention such as D7 activity, and player value signals by geo and source. Segments that fail these gates are paused before they absorb more budget.',
+  },
+]
+
+const title = 'iGaming Affiliate Marketing & Media Buying | MediaPath EU'
+const description =
+  'MediaPath is an Estonia-registered iGaming agency for affiliate marketing, media buying and user acquisition, built on one CAC model and strict quality gates.'
 ---
 
-<Layout seo={seo}>
-  <section class="relative overflow-hidden bg-slate-950 text-white">
-    <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(20,184,166,0.35),_transparent_40%)]"></div>
-    <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(14,165,233,0.2),_transparent_45%)]"></div>
-    <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-[1.15fr_0.85fr] md:items-center md:py-24">
+<Layout
+  seo={{
+    title,
+    description,
+    path: '/',
+    jsonLd: [createWebSiteSchema(), createOrganizationSchema(), createFAQPageSchema(faqs)],
+  }}
+>
+  <section class="overflow-x-clip bg-mist">
+    <div class="shell grid gap-x-16 gap-y-7 pt-12 pb-12 md:pt-16 lg:grid-cols-[1.65fr_1fr] lg:items-end lg:pb-14">
+      <h1 class="display">Drive Targeted Traffic & Maximize User Acquisition in iGaming</h1>
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200">MediaPath EU</p>
-        <h1 class="mt-4 text-4xl font-black leading-tight tracking-tight md:text-6xl">
-          Drive Targeted Traffic and Maximize User Acquisition in iGaming
-        </h1>
-        <p class="mt-6 max-w-2xl text-lg text-slate-200">
-          MediaPath specializes in affiliate marketing, media buying, and user acquisition for the global iGaming industry. We build practical growth systems that
-          deliver results.
+        <p class="lead text-slate">
+          MediaPath specializes in affiliate marketing, media buying, and user acquisition for the global iGaming
+          industry. We build practical growth systems that deliver measurable results.
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/services/" class="rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-cyan-200">Start your campaign</a>
-          <a
-            href="/about/"
-            class="rounded-full border border-cyan-200/70 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
-            About MediaPath
-          </a>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact/" class="btn btn-primary">Start your campaign</a>
+          <a href="/services/" class="btn btn-outline">Explore services</a>
         </div>
       </div>
-      <div class="relative">
-        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-br from-cyan-300/20 to-blue-300/10 blur-xl"></div>
-        <img
-          src="/images/mediapath-hero.webp"
-          alt="MediaPath team planning digital media buying strategy for iGaming campaigns"
-          width="1024"
-          height="1024"
-          class="relative w-full rounded-3xl border border-white/15 object-cover shadow-2xl"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </div>
+    </div>
+    <div class="pb-14">
+      <HeroDiagram />
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 py-16">
-    <div class="grid gap-6 md:grid-cols-3">
+  <section class="on-dark bg-petrol text-white" aria-labelledby="strengths">
+    <h2 id="strengths" class="sr-only">Core strengths</h2>
+    <ul class="shell grid gap-x-10 gap-y-10 py-14 sm:grid-cols-2 md:py-16 lg:grid-cols-4">
       {
-        strengths.map((strength) => (
-          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-            <img
-              src={strength.image}
-              alt={strength.alt}
-              width="320"
-              height="320"
-              class="h-14 w-14 rounded-xl object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="mt-4 text-base font-medium text-slate-700">{strength.text}</p>
-          </article>
+        strengths.map(({ glyph, text }) => (
+          <li>
+            <Glyph name={glyph} />
+            <p class="mt-5 max-w-xs text-lg leading-snug font-medium">{text}</p>
+          </li>
         ))
       }
+    </ul>
+  </section>
+
+  <section class="shell grid gap-8 py-20 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <h2 class="title">Tailored Marketing Solutions for iGaming Success</h2>
+    <div class="lead space-y-5 text-slate">
+      <p>
+        At MediaPath, we are a dedicated affiliate marketing and digital media buying agency specializing in the iGaming
+        industry. Our strategies are designed to drive efficient and scalable growth with qualified audiences and
+        measurable outcomes.
+      </p>
+      <p>
+        Our global reach and innovative approach help iGaming platforms connect with the right players at the right time
+        while optimizing traffic quality, engagement, and cost efficiency.
+      </p>
+      <p><a href="/about/" class="link">More about MediaPath</a></p>
     </div>
   </section>
 
-  <section class="mx-auto grid max-w-7xl gap-8 px-4 pb-8 md:grid-cols-[0.95fr_1.05fr] md:items-center">
-    <img
-      src="/images/mediapath-solutions.webp"
-      alt="Tailored iGaming growth solutions by MediaPath"
-      width="1200"
-      height="900"
-      class="w-full rounded-3xl border border-slate-200 object-cover shadow-md"
-      loading="lazy"
-      decoding="async"
-    />
-    <div class="rounded-3xl bg-slate-900 p-8 text-white md:p-10">
-      <h2 class="text-3xl font-black leading-tight md:text-4xl">Tailored Marketing Solutions for iGaming Success</h2>
-      <p class="mt-5 text-slate-200">
-        At MediaPath, we are a dedicated affiliate marketing and digital media buying agency specializing in the iGaming industry. Our strategies are designed to
-        drive efficient and scalable growth with qualified audiences and measurable outcomes.
-      </p>
-      <p class="mt-4 text-slate-300">
-        Our global reach and innovative approach help iGaming platforms connect with the right players at the right time while optimizing traffic quality, engagement,
-        and cost efficiency.
-      </p>
-      <a href="/about/" class="mt-7 inline-flex rounded-full border border-cyan-200/80 px-5 py-2 text-sm font-semibold text-cyan-100 transition hover:bg-white/10">
-        Learn about MediaPath
-      </a>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-7xl px-4 py-16">
-    <h2 class="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Services</h2>
-    <p class="mt-3 max-w-3xl text-slate-700">
-      We offer a focused service stack for iGaming growth, combining affiliate partnerships, paid media execution, and acquisition technology.
-    </p>
-    <div class="mt-8 grid gap-6 md:grid-cols-3">
+  <section class="shell pb-20 md:pb-28" aria-labelledby="services">
+    <h2 id="services" class="title">Services</h2>
+    <ul class="mt-8 border-t-2 border-ink">
       {
-        services.map((service) => (
-          <article class="rounded-2xl border border-slate-200 bg-white p-6">
-            <h3 class="text-xl font-bold text-slate-900">{service.title}</h3>
-            <p class="mt-3 text-slate-700">{service.description}</p>
-          </article>
+        services.map(({ title: name, href, text }) => (
+          <li class="border-b border-mist-line">
+            <a
+              href={href}
+              class="group grid gap-x-10 gap-y-2 py-7 transition-colors hover:bg-mist md:grid-cols-[1fr_1fr_auto] md:items-center md:py-9"
+            >
+              <h3 class="text-2xl font-semibold tracking-tight transition-transform duration-200 [font-stretch:108%] group-hover:md:translate-x-4 lg:text-[1.75rem]">
+                {name}
+              </h3>
+              <p class="text-slate">{text}</p>
+              <svg
+                viewBox="0 0 48 24"
+                class="mt-2 h-6 w-12 transition-transform duration-200 group-hover:translate-x-1 md:mt-0 md:mr-4"
+                aria-hidden="true"
+              >
+                <path d="M0 12h42M32 2l10 10-10 10" fill="none" stroke="#c93a1c" stroke-width="4" />
+              </svg>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 pb-16">
-    <div class="grid gap-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm md:grid-cols-[1.1fr_0.9fr] md:items-center md:p-10">
-      <div>
-        <h2 class="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Why Choose MediaPath?</h2>
-        <p class="mt-4 text-slate-700">
-          Our approach blends creative strategy and measurable execution. We focus on sustainable iGaming growth through data-informed decisions and practical campaign
-          delivery.
+  <section class="bg-mist py-20 md:py-28">
+    <div class="shell">
+      <div class="max-w-3xl">
+        <h2 class="title">How we lower acquisition cost</h2>
+        <p class="lead mt-4 text-slate">
+          CAC rises when affiliate and paid media are managed in isolation. We run both under one operating model, on a
+          weekly loop.
         </p>
-        <ul class="mt-5 space-y-3 text-slate-700">
-          <li><strong>Innovative and data-driven:</strong> campaigns refined continuously for better results.</li>
-          <li><strong>Specialized in iGaming:</strong> deep understanding of player acquisition and retention dynamics.</li>
-          <li><strong>Global expertise:</strong> support for local expansion and cross-market growth goals.</li>
-          <li><strong>Proven track record:</strong> stronger traffic quality, improved retention, and better ROI.</li>
+      </div>
+      <div class="mt-12 md:mt-16"><MethodLoop /></div>
+      <p class="mt-12">
+        <a href="/blog/lower-igaming-cac-affiliate-media-mix/" class="link">Read the full CAC framework</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+    <h2 class="title">Why Choose MediaPath?</h2>
+    <dl class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+      {
+        reasons.map(({ title: reason, text }) => (
+          <div>
+            <dt class="subtitle">{reason}</dt>
+            <dd class="mt-2 text-slate">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="on-dark overflow-x-clip bg-petrol py-20 text-white md:py-24">
+    <div class="shell grid items-center gap-12 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="title">Markets we cover</h2>
+        <p class="lead mt-4 text-frost">
+          We scale campaigns wherever your licence and growth targets take you.
+        </p>
+        <ul class="mt-7 space-y-1.5 text-lg font-semibold">
+          {markets.map((market) => <li>{market}</li>)}
         </ul>
       </div>
-      <img
-        src="/images/mediapath-icon-results.webp"
-        alt="MediaPath proven performance in affiliate marketing and media buying"
-        width="320"
-        height="320"
-        class="mx-auto h-56 w-56 rounded-3xl border border-slate-200 object-cover"
-        loading="lazy"
-        decoding="async"
-      />
+      <MarketsMap />
     </div>
   </section>
 
-  <section class="bg-slate-950 py-16 text-white">
-    <div class="mx-auto max-w-4xl px-4 text-center">
-      <h2 class="text-3xl font-black tracking-tight md:text-4xl">Ready to Elevate Your iGaming Brand?</h2>
-      <p class="mt-4 text-lg text-slate-200">
-        Contact MediaPath today to discover how we can drive traffic and acquire users for your iGaming platform.
+  <section class="shell grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+    <div>
+      <h2 class="title">Questions operators ask</h2>
+      <p class="mt-4 text-slate">
+        Something else on your mind? <a href="/contact/" class="link">Send us your question</a>
       </p>
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="/services/" class="rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-cyan-200">Explore services</a>
-        <a href="/blog/" class="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Read insights</a>
-      </div>
+    </div>
+    <div class="border-t-2 border-ink">
+      {
+        faqs.map(({ question, answer }, i) => (
+          <details class="group border-b border-mist-line" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+              <h3 class="subtitle">{question}</h3>
+              <svg viewBox="0 0 24 24" class="mt-0.5 size-6 shrink-0" aria-hidden="true">
+                <path d="M3 12h18" stroke="#c93a1c" stroke-width="4" />
+                <path d="M12 3v18" stroke="#c93a1c" stroke-width="4" class="group-open:hidden" />
+              </svg>
+            </summary>
+            <p class="max-w-2xl pb-7 text-slate">{answer}</p>
+          </details>
+        ))
+      }
     </div>
   </section>
+
+  <CtaBand
+    title="Ready to Elevate Your iGaming Brand?"
+    text="Tell us your priority market, your licence, and what a qualified player is worth to you."
+    secondary={{ label: 'Read insights', href: '/blog/' }}
+  />
 </Layout>

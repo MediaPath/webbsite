@@ -1,126 +1,170 @@
 ---
-export const prerender = true
+import CtaBand from '~/components/CtaBand.astro'
+import MarketsMap from '~/components/diagrams/MarketsMap.astro'
+import { entity, markets } from '~/data/site'
+import Layout from '~/layouts/Layout.astro'
+import { createOrganizationSchema, createWebPageSchema } from '~/utils/schema'
 
-import Layout, { type SEOProps } from '~/layouts/Layout.astro'
-import { createWebPageSchema } from '~/utils/schema'
-
-const geos = [
-  'North America',
-  'South America',
-  'Europe',
-  'South Africa',
+const record = [
+  { term: 'Legal entity', value: entity.legalName },
+  { term: 'Registry code', value: entity.registryCode },
+  { term: 'Country', value: entity.country },
+  { term: 'Founded', value: entity.founded },
 ]
 
-const seo: SEOProps = {
-  title: 'About iGaming Growth Consultancy in Europe | MediaPath',
-  description:
-    'MediaPath OÜ is an Estonia-based iGaming growth agency founded in 2024. We partner with licensed sportsbook and casino operators across global markets.',
-  keywords:
-    'about mediapath, igaming consultancy europe, user acquisition experts, mediapath ou estonia, sportsbook marketing agency',
-  canonical: `${Astro.site}about/`,
-  image: `${Astro.site}images/mediapath-og.webp`,
-  ldJSON: createWebPageSchema({
-    name: 'About MediaPath EU',
-    url: `${Astro.site}about/`,
-    description:
-      'MediaPath OÜ is an Estonia-based iGaming growth agency founded in 2024. We partner with licensed sportsbook and casino operators across global markets.',
-    image: `${Astro.site}images/mediapath-og.webp`,
-  }),
-}
+const clients = [
+  'North American sportsbooks',
+  'Pan-European gaming groups',
+  'LATAM and African market leaders',
+  'Social casino brands',
+  'Affiliate acquisition platforms',
+]
+
+const standards = [
+  {
+    title: 'Licensed operators only',
+    text: 'We promote operators that hold a licence for the market we are targeting.',
+  },
+  {
+    title: 'Geo-compliance awareness',
+    text: 'Advertising rules differ by market, so targeting, claims, and placements are planned market by market.',
+  },
+  {
+    title: 'Transparent attribution and reporting',
+    text: 'Affiliate and paid media are measured under the same definitions, so both sides read the same numbers.',
+  },
+  {
+    title: 'Responsible gambling alignment',
+    text: 'We support responsible gambling standards and expect the same from the partners we work with.',
+  },
+]
+
+const title = 'About MediaPath OÜ: iGaming Growth Agency in Estonia'
+const description =
+  'MediaPath OÜ is an Estonia-registered iGaming growth agency founded in 2024. See our mission, expertise, markets, legal entity details and operating standards.'
 ---
 
-<Layout seo={seo}>
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <div class="grid gap-8 md:grid-cols-[1fr_0.9fr] md:items-center">
+<Layout
+  seo={{
+    title,
+    description,
+    path: '/about/',
+    jsonLd: [
+      createWebPageSchema({ name: 'About MediaPath EU', description, path: '/about/', type: 'AboutPage' }),
+      createOrganizationSchema(),
+    ],
+  }}
+>
+  <section class="bg-mist">
+    <div class="shell grid gap-12 py-14 md:py-20 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
       <div>
-        <h1 class="text-4xl font-black tracking-tight text-slate-900 md:text-5xl">About MediaPath EU</h1>
-        <p class="mt-5 text-lg text-slate-700">
-          MediaPath is a dedicated affiliate marketing and digital media buying agency specialized in iGaming. We combine sector expertise with practical execution
-          to help brands grow faster and smarter.
-        </p>
-        <p class="mt-4 text-slate-700">
-          We focus on high-quality user acquisition, scalable campaign structures, and measurable outcomes. Every strategy is tailored to your market priorities,
-          budget constraints, and growth targets.
-        </p>
+        <h1 class="display">A European agency built for iGaming acquisition</h1>
+        <div class="lead mt-7 max-w-2xl space-y-4 text-slate">
+          <p>
+            MediaPath is a dedicated affiliate marketing and digital media buying agency specialized in iGaming. We
+            combine sector expertise with practical execution to help brands grow faster and smarter.
+          </p>
+          <p>
+            We focus on high-quality user acquisition, scalable campaign structures, and measurable outcomes. Every
+            strategy is tailored to your market priorities, budget constraints, and growth targets.
+          </p>
+        </div>
       </div>
-      <img
-        src="/images/mediapath-logo.webp"
-        alt="MediaPath EU brand logo"
-        width="124"
-        height="98"
-        class="mx-auto h-44 w-56 rounded-3xl border border-slate-200 bg-white object-contain p-8 shadow-sm"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
 
-    <div class="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 md:p-10">
-      <h2 class="text-2xl font-black text-slate-900 md:text-3xl">Company</h2>
-      <dl class="mt-6 grid gap-5 sm:grid-cols-2">
-        <div>
-          <dt class="text-sm font-semibold uppercase tracking-wide text-slate-500">Legal entity</dt>
-          <dd class="mt-1 text-lg font-semibold text-slate-900">MediaPath OÜ</dd>
-          <dd class="mt-1 text-slate-700">A private limited company incorporated under the laws of Estonia.</dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold uppercase tracking-wide text-slate-500">Registry code</dt>
-          <dd class="mt-1 text-lg font-semibold text-slate-900">17000688</dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold uppercase tracking-wide text-slate-500">Country</dt>
-          <dd class="mt-1 text-lg font-semibold text-slate-900">Estonia</dd>
-        </div>
-        <div>
-          <dt class="text-sm font-semibold uppercase tracking-wide text-slate-500">Founded</dt>
-          <dd class="mt-1 text-lg font-semibold text-slate-900">2024</dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-8 md:p-10">
-      <h2 class="text-2xl font-black text-slate-900 md:text-3xl">Who We Work With</h2>
-      <p class="mt-4 max-w-3xl text-slate-700">
-        We support established and scaling iGaming operators — from north-American sportsbook and pan-European gaming groups to LATAM and African market
-        leaders, social casino brands, and affiliate acquisition platforms.
-      </p>
-
-      <h3 class="mt-8 text-lg font-bold text-slate-900">Markets</h3>
-      <p class="mt-3 text-slate-700">
-        Our team has hands-on experience across regulated and emerging markets worldwide. Recent focus areas include:
-      </p>
-      <ul class="mt-4 flex flex-wrap gap-2">
-        {
-          geos.map((geo) => (
-            <li class="rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-sm font-medium text-cyan-900">{geo}</li>
-          ))
-        }
-      </ul>
-      <p class="mt-4 text-sm text-slate-600">We are not limited to these geographies — we scale campaigns wherever your licence and growth targets take you.</p>
-    </div>
-
-    <div class="mt-10 rounded-3xl bg-slate-900 p-8 text-white md:p-10">
-      <h2 class="text-2xl font-black md:text-3xl">What Makes MediaPath Different</h2>
-      <p class="mt-4 text-slate-200">
-        Our global reach and innovative approach let us activate the best mix of affiliate partnerships and media buying channels for your goals. We help iGaming
-        platforms reach the right audience at the right time while optimizing for engagement and efficiency.
-      </p>
-    </div>
-
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <article class="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 class="text-xl font-bold text-slate-900">Core Expertise</h2>
-        <p class="mt-3 text-slate-700">Affiliate marketing, digital media buying, and acquisition technology built around performance and long-term growth.</p>
-      </article>
-      <article class="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 class="text-xl font-bold text-slate-900">Mission</h2>
-        <p class="mt-3 text-slate-700">Deliver measurable and sustainable user acquisition outcomes for iGaming companies operating in competitive markets.</p>
-      </article>
-    </div>
-
-    <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-8 text-center">
-      <h2 class="text-2xl font-black text-slate-900 md:text-3xl">Start your affiliate campaign with MediaPath</h2>
-      <p class="mt-3 text-slate-700">Ready to scale traffic and user acquisition? Build your next growth sprint with a team specialized in iGaming.</p>
-      <a href="/contact/" class="mt-6 inline-flex rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-950">Work with us</a>
+      <section class="self-end rounded-lg bg-white p-6 md:p-8" aria-labelledby="entity">
+        <h2 id="entity" class="subtitle">Company record</h2>
+        <dl class="mt-4">
+          {
+            record.map(({ term, value }) => (
+              <div class="flex items-baseline justify-between gap-6 border-t border-mist-line py-3">
+                <dt class="text-slate">{term}</dt>
+                <dd class="text-lg font-semibold tabular-nums">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-2 border-t border-mist-line pt-4 text-[0.9375rem] text-slate">
+          A private limited company incorporated under the laws of Estonia.
+        </p>
+      </section>
     </div>
   </section>
+
+  <section class="shell py-20 md:py-28">
+    <h2 class="subtitle text-teal">Our mission</h2>
+    <p class="title mt-4 max-w-5xl">
+      Deliver measurable and sustainable user acquisition outcomes for iGaming companies operating in competitive markets.
+    </p>
+    <div class="mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-20">
+      <div>
+        <h2 class="subtitle">Core expertise</h2>
+        <p class="lead mt-3 text-slate">
+          Affiliate marketing, digital media buying, and acquisition technology built around performance and long-term
+          growth.
+        </p>
+        <p class="mt-5"><a href="/services/" class="link">See our services</a></p>
+      </div>
+      <div>
+        <h2 class="subtitle">What makes MediaPath different</h2>
+        <p class="lead mt-3 text-slate">
+          Our global reach and innovative approach let us activate the best mix of affiliate partnerships and media
+          buying channels for your goals. We help iGaming platforms reach the right audience at the right time while
+          optimizing for engagement and efficiency.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell grid gap-10 pb-20 md:pb-28 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+    <div>
+      <h2 class="title">Who we work with</h2>
+      <p class="lead mt-4 text-slate">We support established and scaling iGaming operators.</p>
+    </div>
+    <ul class="border-t-2 border-ink">
+      {
+        clients.map((client) => (
+          <li class="border-b border-mist-line py-4 text-xl font-semibold tracking-tight md:text-2xl">{client}</li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="on-dark overflow-x-clip bg-petrol py-20 text-white md:py-24">
+    <div class="shell grid items-center gap-12 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="title">Regulated and emerging markets</h2>
+        <p class="lead mt-4 text-frost">
+          Recent focus areas are listed here, but we are not limited to them. We scale wherever your licence and growth
+          targets take you.
+        </p>
+        <ul class="mt-7 space-y-1.5 text-lg font-semibold">
+          {markets.map((market) => <li>{market}</li>)}
+        </ul>
+      </div>
+      <MarketsMap />
+    </div>
+  </section>
+
+  <section class="shell py-20 md:py-28">
+    <h2 class="title max-w-2xl">Compliance and operating standards</h2>
+    <dl class="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+      {
+        standards.map(({ title: standard, text }) => (
+          <div>
+            <dt class="subtitle">{standard}</dt>
+            <dd class="mt-2 max-w-md text-slate">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-12">
+      <a href="/affiliate-disclosure/" class="link">Read how we are compensated</a>
+    </p>
+  </section>
+
+  <CtaBand
+    title="Tell us where you want to grow"
+    text="Share your market, licence, and targets. We will tell you how we would approach it."
+    secondary={{ label: 'Explore services', href: '/services/' }}
+  />
 </Layout>

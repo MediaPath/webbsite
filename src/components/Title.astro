@@ -1,0 +1,10 @@
+---
+interface Props {
+  text: string
+}
+
+// Keep compounds such as "30-Day" on one line in large headings.
+const parts = Astro.props.text.split(/(\d+-\w+)/)
+---
+
+{parts.map((part, i) => (i % 2 ? <span class="whitespace-nowrap">{part}</span> : part))}

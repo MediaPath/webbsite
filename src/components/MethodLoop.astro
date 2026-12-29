@@ -1,0 +1,89 @@
+---
+const steps = [
+  {
+    title: 'Single CAC Model',
+    text: 'Align net acquisition cost, FTD rate, cost per qualified player, and D7 retention under one weekly definition.',
+  },
+  {
+    title: 'Joint Testing Backlog',
+    text: 'One shared backlog covering market, offer and landing page, creative angle, and publisher or placement hypotheses.',
+  },
+  {
+    title: 'Quality-Gated Traffic Routing',
+    text: 'Enforce minimum FTD conversion thresholds, fraud and duplicate checks, and geo and source value proxies before scaling.',
+  },
+  {
+    title: 'Weekly Keep / Fix / Cut Rhythm',
+    text: 'Review cohorts every week to keep stable CAC winners, fix weak funnels, and cut underperforming segments early.',
+  },
+]
+---
+
+<div class="loop relative">
+  <ol class="grid lg:grid-cols-4 lg:gap-x-10">
+    {
+      steps.map(({ title, text }, i) => (
+        <li class="step relative pb-10 pl-16 lg:px-0 lg:pt-20 lg:pb-14">
+          <span
+            class="absolute top-0 left-0 z-10 flex size-11 items-center justify-center rounded-full border-[5px] border-ink bg-white font-bold tabular-nums"
+            aria-hidden="true"
+          >
+            {i + 1}
+          </span>
+          <h3 class="subtitle pt-1.5 lg:pt-0">{title}</h3>
+          <p class="mt-2 text-slate">{text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="return relative pl-16 font-semibold lg:pl-0 lg:text-center">
+    <span class="lg:bg-mist lg:px-5">Every week, results feed back into step 1</span>
+  </p>
+</div>
+
+<style>
+  /* The track: a vertical line on small screens, a closed circuit from lg up. */
+  .loop::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    bottom: 0.75rem;
+    left: 1.0625rem;
+    width: 2.5rem;
+    border: solid var(--color-teal);
+    border-width: 0 0 10px 10px;
+    border-bottom-left-radius: 1.25rem;
+  }
+
+  .return {
+    padding-left: 4.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .loop::before {
+      top: 1.0625rem;
+      bottom: 0.4375rem;
+      left: 0;
+      right: 0;
+      width: auto;
+      border-width: 10px;
+      border-radius: 1.75rem;
+    }
+
+    .step {
+      padding-inline: 2.5rem 0;
+    }
+
+    .step > span {
+      left: 2.5rem;
+    }
+
+    .step:last-child {
+      padding-right: 2rem;
+    }
+
+    .return {
+      padding-left: 0;
+    }
+  }
+</style>

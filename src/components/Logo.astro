@@ -1,0 +1,21 @@
+---
+interface Props {
+  dark?: boolean
+}
+
+const { dark = false } = Astro.props
+const c = dark
+  ? { aff: '#4fc3b5', med: '#ff7657', ink: '#ffffff' }
+  : { aff: '#0a6f68', med: '#c93a1c', ink: '#0b2529' }
+---
+
+<span class="inline-flex items-center gap-2.5">
+  <svg viewBox="0 0 48 48" class="size-9" aria-hidden="true">
+    <g fill="none" stroke-width="8" stroke-linejoin="round">
+      <path d="M24 25v19" stroke={c.ink}></path>
+      <path d="M8 44V9l16 18" stroke={c.aff}></path>
+      <path d="M40 44V9L24 27" stroke={c.med}></path>
+    </g>
+  </svg>
+  <span class="text-[1.375rem] leading-none font-bold tracking-[-0.03em] [font-stretch:112%]">MediaPath</span>
+</span>

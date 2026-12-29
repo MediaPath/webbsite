@@ -1,0 +1,57 @@
+---
+interface Props {
+  variant: 'merge' | 'gates' | 'timeline'
+  class?: string
+}
+
+const { variant, class: className } = Astro.props
+---
+
+<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" class:list={['dg', className]} aria-hidden="true">
+  <rect width="640" height="400" fill="#e7edeb"></rect>
+  {
+    variant === 'merge' && (
+      <>
+        <path class="aff" stroke-width="34" d="M-20 70h190l113 113h180" />
+        <path class="med" stroke-width="34" d="M-20 330h190l113-113h180" />
+        <path class="ink" stroke-width="68" d="M460 200h220" />
+        <circle class="stop" cx="463" cy="200" r="46" stroke-width="20" />
+      </>
+    )
+  }
+  {
+    variant === 'gates' && (
+      <>
+        <g class="siding" stroke-width="18">
+          <path d="M150 165l120 120h40" />
+          <path d="M340 165l120 120h40" />
+        </g>
+        <g class="ink" stroke-width="18">
+          <path d="M310 248v74" />
+          <path d="M500 248v74" />
+        </g>
+        <path class="aff" stroke-width="30" d="M-20 125h680" />
+        <path class="med" stroke-width="30" d="M-20 155h680" />
+        <g fill="#0b2529">
+          <rect x="116" y="70" width="26" height="140" />
+          <rect x="306" y="70" width="26" height="140" />
+          <rect x="496" y="70" width="26" height="140" />
+        </g>
+      </>
+    )
+  }
+  {
+    variant === 'timeline' && (
+      <>
+        <path class="aff" stroke-width="26" d="M-20 87H540a63 63 0 0 1 0 126H100a37 37 0 0 0 0 74H660" />
+        <path class="med" stroke-width="26" d="M-20 113H540a37 37 0 0 1 0 74H100a63 63 0 0 0 0 126H660" />
+        <g stroke-width="14">
+          <circle class="stop" cx="180" cy="100" r="33" />
+          <circle class="stop" cx="430" cy="100" r="33" />
+          <circle class="stop" cx="180" cy="300" r="33" />
+          <circle class="stop" cx="430" cy="300" r="33" />
+        </g>
+      </>
+    )
+  }
+</svg>

@@ -1,67 +1,41 @@
 ---
-import type { JsonLdSchema } from '~/utils/schema'
-
-export interface SEOProps {
-  title?: string
-  description?: string
-  image?: string
-  canonical?: string
-  author?: string
-  keywords?: string
-  ldJSON?: JsonLdSchema
-  ogType?: 'website' | 'article'
-  publishedTime?: string
-  modifiedTime?: string
-  section?: string
-  tags?: string[]
-  noIndex?: boolean
-}
-
-export interface LayoutProps {
-  title?: string
-  ogImage?: string
-  description?: string
-  seo?: SEOProps
-}
-
-const {
-  title,
-  ogImage,
-  description = 'MediaPath EU helps iGaming teams scale user acquisition with affiliate marketing, media buying, and growth-focused campaign execution.',
-  seo = {},
-}: LayoutProps = Astro.props
-
-import '../styles/global.css'
-import SEO from '~/components/SEO.astro'
-import Header from '~/components/Header.astro'
+import '~/styles/global.css'
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url'
 import Footer from '~/components/Footer.astro'
-import StickyBar from '~/components/StickyBar.astro'
+import Header from '~/components/Header.astro'
+import SEO, { type Props as SEOProps } from '~/components/SEO.astro'
 
-const seoProps: SEOProps = {
-  title: seo.title || title || 'iGaming User Acquisition Agency in Europe | MediaPath EU',
-  description: seo.description || description,
-  image: seo.image || ogImage,
-  ...seo,
+interface Props {
+  seo: SEOProps
 }
+
+const { seo } = Astro.props
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SEO {...seoProps} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO {...seo} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" />
   </head>
-  <body class="bg-slate-50 pb-24 text-slate-900 antialiased">
+  <body class="flex min-h-dvh flex-col">
     <a
+      id="skip-to-content"
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-black focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-3 focus:font-semibold focus:text-white"
     >
       Skip to main content
     </a>
     <Header />
-    <main id="main-content" class="min-h-[60vh]">
+    <main id="main-content" class="flex-1" tabindex="-1">
       <slot />
     </main>
-    <StickyBar />
     <Footer />
   </body>
 </html>

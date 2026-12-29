@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string
+  text: string
+  primary?: { label: string; href: string }
+  secondary?: { label: string; href: string }
+}
+
+const { title, text, primary = { label: 'Start a conversation', href: '/contact/' }, secondary } = Astro.props
+---
+
+<section class="on-dark overflow-x-clip bg-signal text-white">
+  <div class="shell grid items-end gap-10 py-16 md:py-24 lg:grid-cols-[1.5fr_1fr]">
+    <div>
+      <h2 class="title">{title}</h2>
+      <p class="lead mt-4 max-w-2xl">{text}</p>
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+      <a href={primary.href} class="btn btn-white">{primary.label}</a>
+      {
+        secondary && (
+          <a href={secondary.href} class="btn btn-ghost">
+            {secondary.label}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,18 +1,48 @@
 ---
-import Layout, { type SEOProps } from '~/layouts/Layout.astro'
+import Layout from '~/layouts/Layout.astro'
 
-const seo: SEOProps = {
-  title: 'Page Not Found and Navigation Help | MediaPath EU',
-  description: 'The page you requested could not be found. Return to MediaPath EU homepage and continue browsing services, articles, and marketing resources.',
-  noIndex: true,
-}
+const links = [
+  { label: 'Home', href: '/', text: 'Start from the beginning' },
+  { label: 'Services', href: '/services/', text: 'What we do for operators' },
+  { label: 'About', href: '/about/', text: 'Who is behind MediaPath' },
+  { label: 'Contact', href: '/contact/', text: 'Send us a message' },
+]
 ---
 
-<Layout seo={seo}>
-  <section class="mx-auto max-w-3xl px-4 py-20 text-center">
-    <p class="text-sm font-semibold uppercase tracking-wide text-gray-500">404</p>
-    <h1 class="mt-2 text-4xl font-black tracking-tight text-slate-900">Page not found</h1>
-    <p class="mt-4 text-lg text-slate-700">The page you requested does not exist.</p>
-    <a href="/" class="mt-8 inline-block rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-950">Go back home</a>
+<Layout
+  seo={{
+    title: 'Page Not Found (404) | MediaPath EU iGaming Agency',
+    description:
+      'This page does not exist or has moved. Go to the MediaPath EU home page, browse our iGaming marketing services, read about us or send us a message.',
+    path: '/404/',
+    robots: 'noindex, follow',
+  }}
+>
+  <section class="overflow-x-clip bg-mist">
+    <div class="shell pt-14 md:pt-20">
+      <h1 class="display">This line ends here</h1>
+      <p class="lead mt-5 max-w-xl text-slate">
+        The page you were looking for does not exist or has moved. These routes are still running.
+      </p>
+    </div>
+    <svg viewBox="0 0 1440 120" class="dg mx-auto mt-6 min-w-[48rem] overflow-visible" aria-hidden="true">
+      <path class="aff" stroke-width="12" d="M-1600 54h2300"></path>
+      <path class="med" stroke-width="12" d="M-1600 66h2300"></path>
+      <path class="ink" stroke-width="14" d="M704 24v72"></path>
+    </svg>
   </section>
+  <nav aria-label="Helpful pages" class="shell py-12 md:py-16">
+    <ul class="border-t-2 border-ink">
+      {
+        links.map(({ label, href, text }) => (
+          <li class="border-b border-mist-line">
+            <a href={href} class="grid gap-x-10 py-5 transition-colors hover:bg-mist sm:grid-cols-2">
+              <span class="subtitle">{label}</span>
+              <span class="text-slate">{text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </Layout>

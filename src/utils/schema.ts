@@ -2,267 +2,155 @@ import type {
   Article,
   BlogPosting,
   FAQPage,
-  ImageObject,
   Organization,
-  Person,
-  Question,
-  SearchAction,
   Service,
-  Thing,
   WebPage,
   WebSite,
   WithContext,
 } from 'schema-dts'
+import { SITE_NAME, entity, markets } from '../data/site'
 
-const SITE_URL = 'https://mediapath.eu/'
-const SITE_NAME = 'MediaPath EU'
-const LOGO_URL = `${SITE_URL}images/mediapath-logo.webp`
+export const SITE_URL = 'https://mediapath.eu'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/mediapath-og.png`
 
-export const ensureTrailingSlash = (urlString: string | URL): string => {
-  const raw = urlString.toString()
-  const input = urlString instanceof URL ? raw : raw.trim()
-  if (!input) return '/'
+const CONTEXT = 'https://schema.org'
+const ORGANIZATION_ID = `${SITE_URL}/#organization`
+const WEBSITE_ID = `${SITE_URL}/#website`
 
-  const isAbsoluteUrl = /^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(input)
-  const url = isAbsoluteUrl ? new URL(input) : new URL(input, 'https://example.com')
-  const { pathname } = url
+export type JsonLd = WithContext<
+  WebSite | Organization | WebPage | Service | BlogPosting | Article | FAQPage
+>
 
-  if (!/\.[a-zA-Z0-9]+$/.test(pathname) && !pathname.endsWith('/')) {
-    url.pathname = `${pathname}/`
+/** Absolute URL on the production origin; page paths always end with a slash. */
+export function absoluteUrl(path: string): string {
+  const url = new URL(path, SITE_URL)
+  if (!/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.endsWith('/')) {
+    url.pathname += '/'
   }
-
-  if (isAbsoluteUrl) {
-    return url.toString()
-  }
-
-  return `${url.pathname}${url.search}${url.hash}`
+  return url.toString()
 }
 
-export const defaultOrganization: Organization = {
-  '@type': 'Organization',
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: {
-    '@type': 'ImageObject',
-    url: LOGO_URL,
-    contentUrl: LOGO_URL,
-    width: '220',
-    height: '36',
-  } as ImageObject,
-}
-
-export const defaultPublisher: Organization = {
-  '@type': 'Organization',
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: {
-    '@type': 'ImageObject',
-    url: LOGO_URL,
-    contentUrl: LOGO_URL,
-  } as ImageObject,
-}
-
-export function createWebSiteSchema(options?: {
-  url?: string
-  description?: string
-  searchUrlTemplate?: string
-}): WithContext<WebSite> {
-  const url = options?.url || SITE_URL
-  const description = options?.description || 'iGaming user acquisition and digital marketing services in Europe.'
-  const searchUrlTemplate = options?.searchUrlTemplate || `${SITE_URL}?s={search_term_string}`
-
+export function createWebSiteSchema(): WithContext<WebSite> {
   return {
-    '@context': 'https://schema.org',
+    '@context': CONTEXT,
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name: SITE_NAME,
-    url: ensureTrailingSlash(url),
-    description,
-    publisher: defaultOrganization,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: searchUrlTemplate,
-      },
-      'query-input': 'required name=search_term_string',
-    } as SearchAction,
+    url: absoluteUrl('/'),
+    inLanguage: 'en',
+    publisher: { '@id': ORGANIZATION_ID },
   }
 }
 
-export function createWebPageSchema(options: {
+export function createOrganizationSchema(): WithContext<Organization> {
+  return {
+    '@context': CONTEXT,
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: SITE_NAME,
+    legalName: entity.legalName,
+    url: absoluteUrl('/'),
+    logo: `${SITE_URL}/logo.svg`,
+    image: DEFAULT_OG_IMAGE,
+    description:
+      'iGaming affiliate marketing, media buying and user acquisition agency registered in Estonia.',
+    foundingDate: entity.founded,
+    identifier: {
+      '@type': 'PropertyValue',
+      name: 'Estonian registry code',
+      value: entity.registryCode,
+    },
+    address: { '@type': 'PostalAddress', addressCountry: 'EE' },
+    areaServed: [...markets],
+  }
+}
+
+interface PageInput {
   name: string
-  url: string
   description: string
-  image?: string
+  path: string
+}
+
+export function createWebPageSchema({
+  name,
+  description,
+  path,
+  type = 'WebPage',
+}: PageInput & {
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage'
 }): WithContext<WebPage> {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: options.name,
-    url: ensureTrailingSlash(options.url),
-    description: options.description,
-    publisher: defaultOrganization,
-    ...(options.image && { image: options.image }),
-  }
+    '@context': CONTEXT,
+    '@type': type,
+    name,
+    description,
+    url: absoluteUrl(path),
+    inLanguage: 'en',
+    primaryImageOfPage: { '@type': 'ImageObject', url: DEFAULT_OG_IMAGE, contentUrl: DEFAULT_OG_IMAGE },
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORGANIZATION_ID },
+  } as WithContext<WebPage>
 }
 
-export function createBlogPostingSchema(options: {
-  headline: string
-  description: string
-  image: string
-  url: string
-  datePublished?: string
-  dateModified?: string
-  author?: {
-    name: string
-    url?: string
-  }
-  keywords?: string
-  articleSection?: string
-  wordCount?: number
-}): WithContext<BlogPosting> {
-  const author: Person = {
-    '@type': 'Person',
-    name: options.author?.name || 'MediaPath EU',
-    ...(options.author?.url && { url: options.author.url }),
-  }
-
+export function createServiceSchema({ name, description, path }: PageInput): WithContext<Service> {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: options.headline,
-    description: options.description,
-    image: options.image,
-    author,
-    publisher: defaultPublisher,
-    ...(options.datePublished && { datePublished: options.datePublished }),
-    ...(options.dateModified && { dateModified: options.dateModified }),
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': ensureTrailingSlash(options.url),
-    } as WebPage,
-    ...(options.articleSection && { articleSection: options.articleSection }),
-    ...(options.keywords && { keywords: options.keywords }),
-    ...(options.wordCount && { wordCount: options.wordCount }),
-  }
-}
-
-export function createArticleSchema(options: {
-  headline: string
-  description: string
-  image?: string
-  url: string
-  datePublished?: string
-  dateModified?: string
-  author?: {
-    name: string
-    url?: string
-  }
-}): WithContext<Article> {
-  const author: Person = {
-    '@type': 'Person',
-    name: options.author?.name || 'MediaPath EU',
-    ...(options.author?.url && { url: options.author.url }),
-  }
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: options.headline,
-    description: options.description,
-    author,
-    publisher: defaultPublisher,
-    ...(options.image && { image: options.image }),
-    ...(options.datePublished && { datePublished: options.datePublished }),
-    ...(options.dateModified && { dateModified: options.dateModified }),
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': ensureTrailingSlash(options.url),
-    } as WebPage,
-  }
-}
-
-export function createServiceSchema(options: {
-  name: string
-  description: string
-  url: string
-  provider?: Organization
-  areaServed?: string
-  serviceType?: string
-}): WithContext<Service> {
-  return {
-    '@context': 'https://schema.org',
+    '@context': CONTEXT,
     '@type': 'Service',
-    name: options.name,
-    description: options.description,
-    url: ensureTrailingSlash(options.url),
-    provider: options.provider || defaultOrganization,
-    ...(options.areaServed && { areaServed: options.areaServed }),
-    ...(options.serviceType && { serviceType: options.serviceType }),
+    name,
+    serviceType: name,
+    description,
+    url: new URL(path, SITE_URL).toString(),
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: [...markets],
+    audience: { '@type': 'BusinessAudience', audienceType: 'Licensed iGaming operators' },
   }
+}
+
+interface PostInput extends PageInput {
+  author: string
+  published: Date
+  modified?: Date
+}
+
+function postFields({ name, description, path, author, published, modified }: PostInput) {
+  return {
+    headline: name,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(path), name },
+    image: DEFAULT_OG_IMAGE,
+    datePublished: published.toISOString(),
+    dateModified: (modified ?? published).toISOString(),
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: author, url: absoluteUrl('/about/') },
+    publisher: {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: absoluteUrl('/'),
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.svg`, contentUrl: `${SITE_URL}/logo.svg` },
+    },
+  } as const
+}
+
+export function createBlogPostingSchema(input: PostInput): WithContext<BlogPosting> {
+  return { '@context': CONTEXT, '@type': 'BlogPosting', ...postFields(input) }
+}
+
+export function createArticleSchema(input: PostInput): WithContext<Article> {
+  return { '@context': CONTEXT, '@type': 'Article', ...postFields(input) }
 }
 
 export function createFAQPageSchema(
-  questions: Array<{ question: string; answer: string }>
+  items: ReadonlyArray<{ question: string; answer: string }>,
 ): WithContext<FAQPage> {
-  const mainEntity: Question[] = questions.map((q) => ({
-    '@type': 'Question',
-    name: q.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: q.answer,
-    },
-  }))
-
   return {
-    '@context': 'https://schema.org',
+    '@context': CONTEXT,
     '@type': 'FAQPage',
-    mainEntity,
+    mainEntity: items.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
   }
-}
-
-export function createOrganizationSchema(options?: {
-  name?: string
-  url?: string
-  logo?: string
-  description?: string
-  sameAs?: string[]
-}): WithContext<Organization> {
-  const logoUrl = options?.logo || LOGO_URL
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: options?.name || SITE_NAME,
-    url: options?.url || SITE_URL,
-    logo: {
-      '@type': 'ImageObject',
-      url: logoUrl,
-      contentUrl: logoUrl,
-    } as ImageObject,
-    ...(options?.description && { description: options.description }),
-    ...(options?.sameAs && { sameAs: options.sameAs }),
-  }
-}
-
-export type JsonLdSchema =
-  | WithContext<WebSite>
-  | WithContext<WebPage>
-  | WithContext<BlogPosting>
-  | WithContext<Article>
-  | WithContext<Service>
-  | WithContext<FAQPage>
-  | WithContext<Organization>
-  | WithContext<Thing>
-
-export type {
-  Article,
-  BlogPosting,
-  FAQPage,
-  ImageObject,
-  Organization,
-  Person,
-  Service,
-  WebPage,
-  WebSite,
-  WithContext,
 }

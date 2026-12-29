@@ -1,79 +1,115 @@
 ---
-const navLinks = [
-  { text: 'About', url: '/about/' },
-  { text: 'Services', url: '/services/' },
-]
+import { primaryNav } from '~/data/site'
+import Logo from './Logo.astro'
+
+const { pathname } = Astro.url
+const current = (href: string) =>
+  pathname === href ? 'page' : pathname.startsWith(href) ? 'true' : undefined
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-    <a href="/" class="flex items-center gap-3" aria-label="MediaPath EU home">
-      <img
-        src="/images/mediapath-logo.webp"
-        alt="MediaPath EU logo"
-        width="62"
-        height="49"
-        class="h-10 w-auto rounded-md border border-slate-200 bg-white object-cover"
-        decoding="async"
-      />
-      <span class="leading-tight">
-        <span class="block text-sm font-extrabold tracking-tight text-slate-900 md:text-base">MediaPath EU</span>
-        <span class="hidden text-xs font-medium text-slate-600 sm:block">Digital Marketing for iGaming Growth</span>
-      </span>
+<header class="sticky top-0 z-40 border-b border-mist-line bg-white">
+  <div class="shell flex h-18 items-center justify-between gap-6">
+    <a href="/" aria-label="MediaPath home" class="-ml-0.5 flex rounded-sm">
+      <Logo />
     </a>
 
-    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
-      {
-        navLinks.map((link) => (
-          <a href={link.url} class="text-sm font-semibold text-slate-700 transition-colors hover:text-slate-900">
-            {link.text}
-          </a>
-        ))
-      }
-      <a href="/contact/" class="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-950">Work with us</a>
+    <nav aria-label="Primary" class="hidden items-center gap-8 md:flex">
+      <ul class="flex items-center gap-8">
+        {
+          primaryNav.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={current(href)}
+                class="relative flex h-18 items-center font-medium text-ink after:absolute after:inset-x-0 after:bottom-[-1px] after:h-1 after:bg-transparent after:transition-colors hover:after:bg-mist-line aria-[current]:after:bg-signal"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/contact/" class="btn btn-primary min-h-11">Work with us</a>
     </nav>
 
     <button
-      id="mobile-menu-button"
       type="button"
-      class="rounded border border-slate-300 px-3 py-1 text-sm font-semibold text-slate-700 md:hidden"
-      aria-label="Toggle navigation menu"
+      id="menu-open"
+      class="-mr-2 inline-flex min-h-11 items-center gap-2.5 px-2 font-semibold md:hidden"
+      aria-haspopup="dialog"
+      aria-controls="mobile-menu"
       aria-expanded="false"
-      aria-haspopup="true"
     >
       Menu
+      <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="2.5"></path>
+      </svg>
     </button>
   </div>
-
-  <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden" aria-label="Mobile primary">
-    <ul class="flex flex-col gap-3">
-      {
-        navLinks.map((link) => (
-          <li>
-            <a href={link.url} class="block rounded px-2 py-1 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900">
-              {link.text}
-            </a>
-          </li>
-        ))
-      }
-      <li>
-        <a href="/contact/" class="block rounded bg-slate-900 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-slate-950">Work with us</a>
-      </li>
-    </ul>
-  </nav>
 </header>
 
+<dialog
+  id="mobile-menu"
+  aria-label="Menu"
+  class="m-0 ml-auto h-dvh max-h-none w-full max-w-sm bg-white p-0 text-ink backdrop:bg-ink/60 md:hidden"
+>
+  <div class="flex min-h-full flex-col px-5 pb-8">
+    <div class="flex h-18 items-center justify-between">
+      <a href="/" aria-label="MediaPath home" class="-ml-0.5 flex"><Logo /></a>
+      <button
+        type="button"
+        id="menu-close"
+        class="-mr-2 inline-flex min-h-11 items-center gap-2.5 px-2 font-semibold"
+      >
+        Close
+        <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2.5"></path>
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="mt-6">
+      <ul>
+        {
+          primaryNav.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={current(href)}
+                class="block py-3 text-3xl font-semibold tracking-tight [font-stretch:110%] aria-[current]:text-signal"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href="/contact/" class="btn btn-primary mt-auto w-full">Work with us</a>
+  </div>
+</dialog>
+
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const button = document.getElementById('mobile-menu-button')
-    const menu = document.getElementById('mobile-menu')
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')
+  const open = document.querySelector<HTMLButtonElement>('#menu-open')
 
-    if (!button || !menu) return
-
-    button.addEventListener('click', () => {
-      const isOpen = !menu.classList.contains('hidden')
-      menu.classList.toggle('hidden', isOpen)
-      button.setAttribute('aria-expanded', String(!isOpen))
+  if (menu && open) {
+    open.addEventListener('click', () => {
+      menu.showModal()
+      open.setAttribute('aria-expanded', 'true')
+      document.documentElement.style.overflow = 'hidden'
     })
-  })
+    // "close" also fires for Escape, so state is restored in one place.
+    menu.addEventListener('close', () => {
+      open.setAttribute('aria-expanded', 'false')
+      document.documentElement.style.overflow = ''
+    })
+    menu.addEventListener('click', (event) => {
+      if (event.target === menu) menu.close()
+    })
+    document.querySelector('#menu-close')?.addEventListener('click', () => menu.close())
+    // The trigger is hidden from the md breakpoint up; never strand an open modal there.
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+      if (event.matches && menu.open) menu.close()
+    })
+  }
 </script>

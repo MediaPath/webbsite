@@ -1,0 +1,144 @@
+---
+export type ServiceId = 'affiliate-marketing' | 'media-buying' | 'acquisition-tools' | 'b2b-support'
+
+interface Props {
+  id: ServiceId
+}
+
+const { id } = Astro.props
+
+const labels: Record<ServiceId, string> = {
+  'affiliate-marketing':
+    'Diagram: publishers on CPA, RevShare and hybrid deals join one line and pass a quality gate before traffic counts as qualified.',
+  'media-buying':
+    'Diagram: one budget splits into placements. Lines get thicker where spend is scaled, thinner where it is held or tested, and end where it is cut.',
+  'acquisition-tools':
+    'Diagram: affiliate and paid media traffic tracked in one funnel that narrows from click to registration, first deposit and day 7 activity.',
+  'b2b-support':
+    'Diagram: a product line connects to the iGaming industry loop of operators, affiliates and suppliers.',
+}
+---
+
+<svg viewBox="0 0 420 280" class="dg [&_text]:text-[17px] sm:[&_text]:text-[15px]" role="img" aria-label={labels[id]}>
+  {
+    id === 'affiliate-marketing' && (
+      <>
+        <path class="aff" stroke-width="9" d="M24 50h122l90 90" />
+        <path class="aff" stroke-width="9" d="M24 230h122l90-90" />
+        <path class="aff" stroke-width="9" d="M24 140h260" />
+        <path class="aff" stroke-width="18" d="M280 140h106" />
+        <rect x="275" y="106" width="10" height="68" fill="#0b2529" />
+        <g stroke-width="5">
+          <circle class="stop" cx="24" cy="50" r="9" />
+          <circle class="stop" cx="24" cy="140" r="9" />
+          <circle class="stop" cx="24" cy="230" r="9" />
+          <circle class="stop" cx="386" cy="140" r="18" stroke-width="8" />
+        </g>
+        <text x="44" y="34">
+          CPA
+        </text>
+        <text x="44" y="124">
+          RevShare
+        </text>
+        <text x="44" y="214">
+          Hybrid
+        </text>
+        <text x="280" y="94" text-anchor="middle">
+          Quality gate
+        </text>
+        <text x="404" y="198" text-anchor="end">
+          Qualified traffic
+        </text>
+      </>
+    )
+  }
+  {
+    id === 'media-buying' && (
+      <>
+        <path class="med" stroke-width="22" d="M30 140h70l92-92h204" />
+        <path class="med" stroke-width="12" d="M100 142l0 0h40l28-28h228" />
+        <path class="med" stroke-width="6" d="M100 143h40l35 35h221" />
+        <path class="siding" stroke-width="6" d="M100 146h12l92 92h96" />
+        <path class="ink" stroke-width="6" d="M300 225v26" />
+        <circle class="stop" cx="34" cy="140" r="18" stroke-width="8" />
+        <text x="14" y="98">
+          Budget
+        </text>
+        <text x="396" y="27" text-anchor="end">
+          Scale
+        </text>
+        <text x="396" y="98" text-anchor="end">
+          Hold
+        </text>
+        <text x="396" y="166" text-anchor="end">
+          Test
+        </text>
+        <text x="312" y="243">
+          Cut
+        </text>
+      </>
+    )
+  }
+  {
+    id === 'acquisition-tools' && (
+      <>
+        <path d="M10 70H100L130 92H200L230 108H305L335 120H410V130H10Z" fill="#0a6f68" stroke="none" style="fill:#0a6f68" />
+        <path d="M10 190H100L130 168H200L230 152H305L335 140H410V130H10Z" stroke="none" style="fill:#c93a1c" />
+        <g class="ink" stroke-width="3">
+          <path d="M55 56v154" />
+          <path d="M165 78v132" />
+          <path d="M268 94v116" />
+          <path d="M372 106v104" />
+        </g>
+        <g text-anchor="middle">
+          <text x="55" y="234">
+            Click
+          </text>
+          <text x="165" y="234">
+            Registration
+          </text>
+          <text x="268" y="234">
+            First deposit
+          </text>
+          <text x="372" y="234">
+            D7 active
+          </text>
+        </g>
+        <text x="10" y="42" style="fill:#0a6f68;font-weight:680">
+          Affiliate
+        </text>
+        <text x="82" y="42" style="fill:#a52c12;font-weight:680">
+          Paid media
+        </text>
+      </>
+    )
+  }
+  {
+    id === 'b2b-support' && (
+      <>
+        <rect x="190" y="50" width="180" height="180" rx="40" fill="none" stroke="#0b2529" stroke-width="11" />
+        <path class="aff" stroke-width="9" d="M22 135.5h168" />
+        <path class="med" stroke-width="9" d="M22 144.5h168" />
+        <circle class="stop" cx="24" cy="140" r="12" stroke-width="6" />
+        <rect class="stop" x="173" y="124" width="34" height="32" rx="16" stroke-width="7" />
+        <g stroke-width="5">
+          <circle class="stop" cx="280" cy="50" r="10" />
+          <circle class="stop" cx="370" cy="140" r="10" />
+          <circle class="stop" cx="280" cy="230" r="10" />
+        </g>
+        <text x="12" y="108">
+          Your product
+        </text>
+        <text x="280" y="28" text-anchor="middle">
+          Operators
+        </text>
+        <text x="350" y="145" text-anchor="end">
+          Affiliates
+        </text>
+        <text x="280" y="264" text-anchor="middle">
+          Suppliers
+        </text>
+      </>
+    )
+  }
+</svg>
