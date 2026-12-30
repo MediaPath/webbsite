@@ -49,6 +49,17 @@ const seoProps: SEOProps = {
 <html lang="en">
   <head>
     <SEO {...seoProps} />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          data-website-id="dfid_N7gTZcRjnYp8V8Ef6d2s0"
+          data-domain="mediapath.eu"
+          src="https://datafa.st/js/script.js"
+        ></script>
+      )
+    }
   </head>
   <body class="bg-slate-50 pb-24 text-slate-900 antialiased">
     <a
