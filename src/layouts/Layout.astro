@@ -23,6 +23,17 @@ const { seo } = Astro.props
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#ffffff" />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          data-website-id="dfid_N7gTZcRjnYp8V8Ef6d2s0"
+          data-domain="mediapath.eu"
+          src="https://datafa.st/js/script.js"
+        ></script>
+      )
+    }
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
